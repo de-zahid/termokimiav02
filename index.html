@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Pembelajaran Termokimia</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            poppins: ['Poppins', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    .sidebar-scroll::-webkit-scrollbar { width: 6px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 3px; }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.12); }
+    .glass-dark { background: rgba(0,0,0,0.2); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-glow { box-shadow: 0 0 20px rgba(99,102,241,0.4); }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(99,102,241,0.6); }
+    .tab-active { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+    .animate-fade { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    .option-btn { transition: all 0.2s; }
+    .option-btn:hover { background: rgba(99,102,241,0.3); border-color: #6366f1; }
+    .option-correct { background: rgba(34,197,94,0.3) !important; border-color: #22c55e !important; }
+    .option-wrong { background: rgba(239,68,68,0.3) !important; border-color: #ef4444 !important; }
+    .sim-container { background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%); }
+    input[type=range] { -webkit-appearance: none; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.2); }
+    input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #6366f1; cursor: pointer; }
+    .bubble { animation: rise 3s ease-in infinite; opacity: 0; }
+    @keyframes rise { 0% { transform: translateY(0); opacity:0.8; } 100% { transform: translateY(-60px); opacity:0; } }
+    .thermo-fill { transition: height 0.8s ease; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ <script src="/_sdk/telemetry_sdk.js"></script></head>
+ <body class="h-full font-poppins" style="background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
+  <div id="app" class="h-full flex overflow-hidden relative"><!-- Toggle Button --> <button id="toggleBtn" onclick="toggleSidebar()" class="absolute top-4 left-4 z-50 glass rounded-full p-2 hover:bg-indigo-600/50 transition-all" title="Buka/Tutup Panel"> <i data-lucide="panel-left" class="w-5 h-5 text-white"></i> </button> <!-- Sidebar -->
+   <div id="sidebar" class="w-1/3 min-w-[360px] h-full flex flex-col bg-gradient-to-b from-slate-900/95 to-indigo-950/95 border-r border-white/10 transition-all duration-300 overflow-hidden" style="flex-shrink:0;"><!-- Header -->
+    <div class="p-5 pt-14 border-b border-white/10">
+     <h1 id="mainTitle" class="text-lg font-bold text-white leading-tight">Media Pembelajaran Interaktif<br><span class="text-indigo-300">TERMOKIMIA</span></h1>
+     <p class="text-xs text-slate-400 mt-1">Kelas XI SMA · Fase F</p>
+     <p class="text-xs text-slate-500 mt-0.5">Oleh : <span class="text-indigo-400">Dedi Erlangga, S.Pd.</span> — SMAN 1 Kapuas Hulu</p>
+    </div><!-- Tabs -->
+    <div class="flex p-2 gap-1 border-b border-white/10"><button onclick="showTab('tujuan')" id="tab-tujuan" class="tab-active flex-1 text-xs py-2 px-2 rounded-lg font-medium transition-all">Tujuan</button> <button onclick="showTab('materi')" id="tab-materi" class="flex-1 text-xs py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Materi</button> <button onclick="showTab('evaluasi')" id="tab-evaluasi" class="flex-1 text-xs py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Evaluasi</button>
+    </div><!-- Content -->
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-4"><!-- Tujuan -->
+     <div id="content-tujuan" class="animate-fade">
+      <div class="glass rounded-xl p-4">
+       <div class="flex items-center gap-2 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+         <i data-lucide="target" class="w-4 h-4 text-white"></i>
+        </div>
+        <h2 class="text-sm font-semibold text-white">Tujuan Pembelajaran</h2>
+       </div>
+       <p class="text-xs text-slate-300 leading-relaxed">Peserta didik mampu <strong class="text-indigo-300">menentukan perubahan entalpi standar</strong> dari suatu reaksi kimia serta <strong class="text-indigo-300">penerapannya dalam kehidupan sehari-hari</strong>.</p>
+       <div class="mt-4 grid grid-cols-2 gap-2">
+        <div class="glass-dark rounded-lg p-3 text-center">
+         <div class="text-lg">
+          🔥
+         </div>
+         <p class="text-[10px] text-slate-400 mt-1">Eksoterm &amp; Endoterm</p>
+        </div>
+        <div class="glass-dark rounded-lg p-3 text-center">
+         <div class="text-lg">
+          🧪
+         </div>
+         <p class="text-[10px] text-slate-400 mt-1">Kalorimetri</p>
+        </div>
+        <div class="glass-dark rounded-lg p-3 text-center">
+         <div class="text-lg">
+          📐
+         </div>
+         <p class="text-[10px] text-slate-400 mt-1">Hukum Hess</p>
+        </div>
+        <div class="glass-dark rounded-lg p-3 text-center">
+         <div class="text-lg">
+          ⚡
+         </div>
+         <p class="text-[10px] text-slate-400 mt-1">Energi Ikatan</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Materi -->
+     <div id="content-materi" class="hidden animate-fade">
+      <div class="space-y-3" id="materiList"></div>
+     </div><!-- Evaluasi -->
+     <div id="content-evaluasi" class="hidden animate-fade">
+      <div id="quizArea"></div>
+     </div>
+    </div>
+   </div><!-- Main Simulation Area -->
+   <div id="mainArea" class="flex-1 h-full overflow-y-auto sim-container p-6 pt-14 transition-all duration-300"><!-- Sim Tabs -->
+    <div class="flex gap-2 mb-4 flex-wrap"><button onclick="showSim('kalorimetri')" id="sim-tab-kalorimetri" class="tab-active text-xs py-2 px-4 rounded-lg font-medium transition-all">Simulasi Kalorimetri</button> <button onclick="showSim('hess')" id="sim-tab-hess" class="text-xs py-2 px-4 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Hukum Hess</button> <button onclick="showSim('ikatan')" id="sim-tab-ikatan" class="text-xs py-2 px-4 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Energi Ikatan</button> <button onclick="showSim('dhf')" id="sim-tab-dhf" class="text-xs py-2 px-4 rounded-lg font-medium text-slate-400 hover:text-white transition-all">Data ΔH°f</button>
+    </div><!-- Kalorimetri Sim -->
+    <div id="sim-kalorimetri" class="animate-fade">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><!-- Visual -->
+      <div class="glass rounded-2xl p-5">
+       <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i data-lucide="flask-conical" class="w-4 h-4 text-indigo-400"></i> Kalorimeter Sederhana</h3>
+       <div class="relative mx-auto" style="width:220px;height:260px;"><!-- Cup -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-48 rounded-b-3xl border-2 border-slate-500 bg-slate-800/50 overflow-hidden"><!-- Water -->
+         <div id="waterFill" class="absolute bottom-0 w-full bg-gradient-to-t from-blue-600/60 to-cyan-400/40 transition-all duration-500" style="height:70%;">
+          <div class="bubble absolute bottom-2 left-6 w-2 h-2 rounded-full bg-white/40" style="animation-delay:0s;"></div>
+          <div class="bubble absolute bottom-2 left-14 w-1.5 h-1.5 rounded-full bg-white/30" style="animation-delay:1s;"></div>
+          <div class="bubble absolute bottom-2 right-6 w-2 h-2 rounded-full bg-white/40" style="animation-delay:0.5s;"></div>
+         </div>
+        </div><!-- Thermometer -->
+        <div class="absolute top-2 right-8 w-4 h-44 rounded-full bg-slate-700 border border-slate-500 overflow-hidden flex flex-col-reverse">
+         <div id="thermoFill" class="thermo-fill w-full bg-gradient-to-t from-red-600 to-orange-400 rounded-b-full" style="height:40%;"></div>
+        </div><!-- Stirrer -->
+        <div class="absolute top-0 left-12 w-1.5 h-36 bg-slate-400 rounded-full"></div><!-- Lid -->
+        <div class="absolute top-16 left-1/2 -translate-x-1/2 w-44 h-3 bg-slate-600 rounded-full"></div><!-- Temp Display -->
+        <div id="tempDisplay" class="absolute top-1 right-0 text-xs font-mono text-orange-400 font-bold">
+         25.0°C
+        </div>
+       </div>
+      </div><!-- Controls -->
+      <div class="glass rounded-2xl p-5 space-y-4">
+       <h3 class="text-sm font-semibold text-white flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i> Parameter</h3>
+       <div><label class="text-xs text-slate-400">Massa air (m) : <span id="massVal" class="text-indigo-300 font-mono">100</span> g</label> <input type="range" id="massRange" min="50" max="500" value="100" class="w-full mt-1" oninput="updateSim()">
+       </div>
+       <div><label class="text-xs text-slate-400">Kalor jenis (c) : <span id="cVal" class="text-indigo-300 font-mono">4.18</span> J/g·°C</label> <input type="range" id="cRange" min="100" max="500" value="418" class="w-full mt-1" oninput="updateSim()">
+       </div>
+       <div><label class="text-xs text-slate-400">T awal : <span id="t1Val" class="text-indigo-300 font-mono">25.0</span> °C</label> <input type="range" id="t1Range" min="150" max="400" value="250" class="w-full mt-1" oninput="updateSim()">
+       </div>
+       <div><label class="text-xs text-slate-400">T akhir : <span id="t2Val" class="text-indigo-300 font-mono">35.0</span> °C</label> <input type="range" id="t2Range" min="200" max="800" value="350" class="w-full mt-1" oninput="updateSim()">
+       </div>
+       <div><label class="text-xs text-slate-400">Mol zat (n) : <span id="molVal" class="text-indigo-300 font-mono">0.10</span> mol</label> <input type="range" id="molRange" min="1" max="50" value="10" class="w-full mt-1" oninput="updateSim()">
+       </div><button onclick="runCalorimetry()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold btn-glow transition-all hover:scale-[1.02]"> <i data-lucide="play" class="w-4 h-4 inline mr-1"></i> Hitung q Reaksi </button>
+      </div>
+     </div><!-- Result -->
+     <div id="kalorResult" class="glass rounded-2xl p-5 mt-4 hidden animate-fade">
+      <h3 class="text-sm font-semibold text-white mb-2">📊 Hasil Perhitungan</h3>
+      <div id="kalorResultContent"></div>
+     </div>
+    </div><!-- Hukum Hess -->
+    <div id="sim-hess" class="hidden animate-fade">
+     <div class="glass rounded-2xl p-5">
+      <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i data-lucide="git-branch" class="w-4 h-4 text-green-400"></i> Hukum Hess — Menentukan ΔH Reaksi</h3>
+      <p class="text-xs text-slate-400 mb-4">ΔH reaksi total = Σ ΔH tiap tahap reaksi (jalur manapun menghasilkan ΔH sama)</p>
+      <div class="glass-dark rounded-xl p-4 mb-4">
+       <p class="text-xs text-slate-300 font-medium mb-2">Contoh : Tentukan ΔH pembentukan CO₂(g)</p>
+       <p class="text-xs text-indigo-300 font-mono mb-1">Reaksi Target: C(s) + O₂(g) → CO₂(g)</p>
+       <p class="text-xs text-slate-400 mt-2 mb-1">Data:</p>
+       <p class="text-xs text-slate-300 font-mono">① C(s) + ½O₂(g) → CO(g) &nbsp; ΔH₁ = -110.5 kJ</p>
+       <p class="text-xs text-slate-300 font-mono">② CO(g) + ½O₂(g) → CO₂(g) &nbsp; ΔH₂ = -283.0 kJ</p>
+      </div>
+      <div class="flex gap-3 mb-4"><input type="number" id="hess1" value="-110.5" class="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono" placeholder="ΔH₁"> <input type="number" id="hess2" value="-283.0" class="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono" placeholder="ΔH₂">
+      </div><button onclick="calcHess()" class="py-2.5 px-6 rounded-xl bg-gradient-to-r from-green-600 to-teal-600 text-white text-sm font-semibold hover:scale-[1.02] transition-all">Hitung ΔH Total</button>
+      <div id="hessResult" class="mt-4 hidden animate-fade glass-dark rounded-xl p-4"></div>
+     </div>
+    </div><!-- Energi Ikatan -->
+    <div id="sim-ikatan" class="hidden animate-fade">
+     <div class="glass rounded-2xl p-5">
+      <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-orange-400"></i> Energi Ikatan — Menentukan ΔH Reaksi</h3>
+      <p class="text-xs text-slate-400 mb-4">ΔH = Σ Energi ikatan putus − Σ Energi ikatan terbentuk</p>
+      <div class="glass-dark rounded-xl p-4 mb-4">
+       <p class="text-xs text-slate-300 font-medium mb-2">Contoh : H₂(g) + Cl₂(g) → 2HCl(g)</p>
+       <p class="text-xs text-slate-400 mt-2">Data Energi Ikatan :</p>
+       <p class="text-xs text-slate-300 font-mono">H-H = 436 kJ/mol | Cl-Cl = 242 kJ/mol | H-Cl = 431 kJ/mol</p>
+      </div>
+      <div class="grid grid-cols-3 gap-3 mb-4">
+       <div><label class="text-[10px] text-slate-500">E(H-H) kJ/mol</label> <input type="number" id="eHH" value="436" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono">
+       </div>
+       <div><label class="text-[10px] text-slate-500">E(Cl-Cl) kJ/mol</label> <input type="number" id="eClCl" value="242" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono">
+       </div>
+       <div><label class="text-[10px] text-slate-500">E(H-Cl) kJ/mol</label> <input type="number" id="eHCl" value="431" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono">
+       </div>
+      </div><button onclick="calcIkatan()" class="py-2.5 px-6 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 text-white text-sm font-semibold hover:scale-[1.02] transition-all">Hitung ΔH</button>
+      <div id="ikatanResult" class="mt-4 hidden animate-fade glass-dark rounded-xl p-4"></div>
+     </div>
+    </div><!-- Data ΔH°f -->
+    <div id="sim-dhf" class="hidden animate-fade">
+     <div class="glass rounded-2xl p-5">
+      <h3 class="text-sm font-semibold text-white mb-3 flex items-center gap-2"><i data-lucide="database" class="w-4 h-4 text-pink-400"></i> Data ΔH°f — Menentukan ΔH Reaksi</h3>
+      <p class="text-xs text-slate-400 mb-4">ΔH° reaksi = Σ ΔH°f produk − Σ ΔH°f reaktan</p>
+      <div class="glass-dark rounded-xl p-4 mb-4">
+       <p class="text-xs text-slate-300 font-medium mb-2">Contoh : CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)</p>
+       <p class="text-xs text-slate-400 mt-2">Data ΔH°f (kJ/mol):</p>
+       <p class="text-xs text-slate-300 font-mono">CH₄ = -74.8 | O₂ = 0 | CO₂ = -393.5 | H₂O = -285.8</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+       <div><label class="text-[10px] text-slate-500">Σ ΔH°f Produk (kJ)</label> <input type="number" id="dhfProd" value="-965.1" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono" placeholder="CO₂ + 2×H₂O">
+       </div>
+       <div><label class="text-[10px] text-slate-500">Σ ΔH°f Reaktan (kJ)</label> <input type="number" id="dhfReak" value="-74.8" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-xs text-white font-mono" placeholder="CH₄ + 2×O₂">
+       </div>
+      </div><button onclick="calcDhf()" class="py-2.5 px-6 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 text-white text-sm font-semibold hover:scale-[1.02] transition-all">Hitung ΔH°reaksi</button>
+      <div id="dhfResult" class="mt-4 hidden animate-fade glass-dark rounded-xl p-4"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+// State
+let sidebarOpen = true;
+let currentTab = 'tujuan';
+let currentSim = 'kalorimetri';
+let quizIndex = 0;
+let score = 0;
+let answered = [];
+
+// Materi Data
+const materiData = [
+  { title: "Fondasi Termokimia", icon: "flame", color: "from-red-500 to-orange-500", content: `<p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Sistem</strong> adalah bagian dari alam yang sedang diamati, sedangkan <strong class="text-white">lingkungan</strong> adalah segala sesuatu di luar sistem.</p><ul class="mt-2 space-y-1 text-xs text-slate-300"><li><strong class="text-red-300">Reaksi Eksoterm:</strong> adalah reaksi kimia yang melepaskan kalor ke lingkungan (ΔH < 0)</li><li><strong class="text-blue-300">Reaksi Endoterm:</strong> adalah reaksi yang menyerap kalor dari lingkungan (ΔH > 0)</li></ul>` },
+  { title: "Kalorimetri & Persamaan Termokimia", icon: "thermometer", color: "from-blue-500 to-cyan-500", content: `<p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Kalorimeter</strong> adalah alat untuk mengukur jumlah kalor yang diserap/dilepaskan dalam reaksi kimia.</p><div class="mt-2 glass-dark rounded-lg p-2 font-mono text-center text-sm text-indigo-300">q = m × c × ΔT</div><p class="text-xs text-slate-400 mt-2">Persamaan termokimia menyertakan nilai ΔH dan fase zat.</p>` },
+  { title: "Perubahan Entalpi Standar (ΔH°)", icon: "gauge", color: "from-purple-500 to-pink-500", content: `<p class="text-xs text-slate-300 leading-relaxed">Perubahan Entalpi Standar (ΔH°) adalah Kalor yang diserap/dilepaskan pada suatu reaksi kimia, dan diukur pada kondisi standar (25°C, 1 atm). Jenis-jenis nya antara lain :</p><ul class="mt-2 space-y-1 text-xs text-slate-300"><li>• ΔH°f — pembentukan standar</li><li>• ΔH°c — pembakaran standar</li><li>• ΔH°d — penguraian standar</li><li>• ΔH° - Netralisasi</li></ul>` },
+  { title: "Cara Menentukan ΔH Reaksi", icon: "calculator", color: "from-green-500 to-emerald-500", content: `<ul class="space-y-1 text-xs text-slate-300"><li>• Percobaan (kalorimetri)</li><li>• Data ΔH°f (entalpi pembentukan standar)</li><li>• Hukum Hess</li><li>• Energi ikatan</li></ul>` },
+  { title: "Hukum Hess & Energi Ikatan", icon: "git-branch", color: "from-yellow-500 to-amber-500", content: `<p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Hukum Hess :</strong> ΔH reaksi total = jumlah ΔH tiap tahap reaksi.</p><div class="mt-2 glass-dark rounded-lg p-2 font-mono text-center text-xs text-amber-300">ΔH = Σ E.ikatan putus − Σ E.ikatan terbentuk</div>` }
+];
+
+// Quiz Data (25 soal)
+const quizData = [
+  { q: "Reaksi yang melepaskan kalor ke lingkungan disebut...", o: ["Endoterm","Eksoterm","Isoterm","Adiabatik","Isobar"], a: 1 },
+  { q: "Nilai ΔH untuk reaksi eksoterm adalah...", o: ["ΔH > 0","ΔH = 0","ΔH < 0","ΔH = ∞","Tidak tentu"], a: 2 },
+  { q: "Rumus kalor pada kalorimetri adalah...", o: ["q = m/c×ΔT","q = m×c×ΔT","q = m×c/ΔT","q = c×ΔT/m","q = m+c+ΔT"], a: 1 },
+  { q: "Satuan kalor jenis (c) adalah...", o: ["J/mol","kJ/g","J/g·°C","°C/g","mol/J"], a: 2 },
+  { q: "ΔH°f adalah perubahan entalpi pada...", o: ["Pembakaran","Penguraian","Pembentukan","Netralisasi","Pelarutan"], a: 2 },
+  { q: "Kondisi standar pengukuran ΔH° adalah...", o: ["0°C, 1 atm","25°C, 1 atm","100°C, 1 atm","25°C, 2 atm","0°C, 2 atm"], a: 1 },
+  { q: "Hukum Hess menyatakan bahwa ΔH reaksi...", o: ["Bergantung jalur","Tidak bergantung jalur","Selalu positif","Selalu negatif","Sama dengan nol"], a: 1 },
+  { q: "Energi ikatan digunakan untuk menghitung ΔH dengan cara...", o: ["ΔH = Σputus + Σterbentuk","ΔH = Σterbentuk - Σputus","ΔH = Σputus - Σterbentuk","ΔH = Σputus × Σterbentuk","ΔH = Σputus / Σterbentuk"], a: 2 },
+  { q: "Jika q = 200 J, massa = 50 g, c = 4 J/g·°C, maka ΔT =...", o: ["1°C","2°C","4°C","0.5°C","10°C"], a: 0 },
+  { q: "ΔH°f unsur dalam bentuk standarnya adalah...", o: ["Positif","Negatif","Nol","Tidak tentu","Sangat besar"], a: 2 },
+  { q: "Pembakaran sempurna metana menghasilkan...", o: ["CO + H₂","CO₂ + H₂O","C + H₂O","CO₂ + H₂","CO + H₂O"], a: 1 },
+  { q: "Kalorimeter berfungsi untuk...", o: ["Mengukur tekanan","Mengukur volume","Mengukur kalor","Mengukur massa","Mengukur pH"], a: 2 },
+  { q: "Dalam persamaan termokimia, (g) menunjukkan fase...", o: ["Padat","Cair","Gas","Larutan","Plasma"], a: 2 },
+  { q: "Jika ΔH = -500 kJ dan n = 2 mol, maka ΔH per mol =...", o: ["-250 kJ/mol","-500 kJ/mol","-1000 kJ/mol","250 kJ/mol","500 kJ/mol"], a: 0 },
+  { q: "Reaksi penetralan NaOH + HCl termasuk reaksi...", o: ["Endoterm","Eksoterm","Isoterm","Reversibel","Irreversibel"], a: 1 },
+  { q: "Diagram tingkat energi reaksi eksoterm menunjukkan produk pada posisi...", o: ["Lebih tinggi dari reaktan","Sama dengan reaktan","Lebih rendah dari reaktan","Di atas garis aktivasi","Tidak ada hubungan"], a: 2 },
+  { q: "ΔH°c adalah perubahan entalpi...", o: ["Pembentukan","Pembakaran","Penguraian","Pelarutan","Netralisasi"], a: 1 },
+  { q: "Jika m=100g, c=4.18 J/g·°C, ΔT=5°C, maka q =...", o: ["2090 J","209 J","20900 J","2.09 J","20.9 J"], a: 0 },
+  { q: "Hukum Hess dapat diterapkan karena entalpi bersifat...", o: ["Intensif","Ekstensif","Fungsi keadaan","Fungsi jalur","Konstan"], a: 2 },
+  { q: "Energi yang diperlukan untuk memutuskan 1 mol ikatan disebut...", o: ["Energi aktivasi","Energi ionisasi","Energi ikatan","Afinitas elektron","Energi kinetik"], a: 2 },
+  { q: "ΔH°reaksi = Σ ΔH°f produk - Σ ΔH°f reaktan. Jika ΔH°f(CO₂)=-393.5 dan ΔH°f(C)=0, ΔH°f(O₂)=0, maka ΔH =...", o: ["-393.5 kJ","393.5 kJ","0 kJ","-787 kJ","787 kJ"], a: 0 },
+  { q: "Jika reaksi dibalik, maka ΔH...", o: ["Tetap sama","Menjadi nol","Berubah tanda","Dua kali lipat","Setengahnya"], a: 2 },
+  { q: "Jika koefisien reaksi dikali 2, maka ΔH...", o: ["Tetap","Dikali 2","Dibagi 2","Dikali 4","Berubah tanda"], a: 1 },
+  { q: "Es mencair merupakan contoh proses...", o: ["Eksoterm","Endoterm","Isoterm","Adiabatik","Isentropik"], a: 1 },
+  { q: "Sistem yang tidak bertukar materi maupun energi disebut sistem...", o: ["Terbuka","Tertutup","Terisolasi","Adiabatik","Isobar"], a: 2 }
+];
+
+// Functions
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sb = document.getElementById('sidebar');
+  if (sidebarOpen) {
+    sb.style.width = '33.333%';
+    sb.style.minWidth = '360px';
+    sb.style.overflow = '';
+  } else {
+    sb.style.width = '0';
+    sb.style.minWidth = '0';
+    sb.style.overflow = 'hidden';
+  }
+}
+
+function showTab(tab) {
+  currentTab = tab;
+  ['tujuan','materi','evaluasi'].forEach(t => {
+    document.getElementById('content-'+t).classList.toggle('hidden', t!==tab);
+    const btn = document.getElementById('tab-'+t);
+    if (t===tab) { btn.className = 'tab-active flex-1 text-xs py-2 px-2 rounded-lg font-medium transition-all'; }
+    else { btn.className = 'flex-1 text-xs py-2 px-2 rounded-lg font-medium text-slate-400 hover:text-white transition-all'; }
+  });
+  if (tab==='materi') renderMateri();
+  if (tab==='evaluasi') renderQuiz();
+}
+
+function showSim(sim) {
+  currentSim = sim;
+  ['kalorimetri','hess','ikatan','dhf'].forEach(s => {
+    document.getElementById('sim-'+s).classList.toggle('hidden', s!==sim);
+    const btn = document.getElementById('sim-tab-'+s);
+    if (s===sim) btn.className = 'tab-active text-xs py-2 px-4 rounded-lg font-medium transition-all';
+    else btn.className = 'text-xs py-2 px-4 rounded-lg font-medium text-slate-400 hover:text-white transition-all';
+  });
+}
+
+function renderMateri() {
+  const el = document.getElementById('materiList');
+  if (el.children.length > 0) return;
+  el.innerHTML = materiData.map((m,i) => `
+    <div class="glass rounded-xl overflow-hidden card-hover transition-all cursor-pointer" onclick="this.querySelector('.materi-body').classList.toggle('hidden')">
+      <div class="p-3 flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${m.color} flex items-center justify-center flex-shrink-0"><i data-lucide="${m.icon}" class="w-4 h-4 text-white"></i></div>
+        <span class="text-xs font-medium text-white">${i+1}. ${m.title}</span>
+        <i data-lucide="chevron-down" class="w-3 h-3 text-slate-500 ml-auto"></i>
+      </div>
+      <div class="materi-body hidden px-4 pb-4 border-t border-white/5 pt-3">${m.content}</div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function renderQuiz() {
+  const area = document.getElementById('quizArea');
+  if (quizIndex >= quizData.length) {
+    area.innerHTML = `<div class="glass rounded-xl p-6 text-center"><div class="text-4xl mb-3">🎉</div><h3 class="text-lg font-bold text-white">Selesai!</h3><p class="text-sm text-indigo-300 mt-2">Skor: ${score}/${quizData.length}</p><p class="text-xs text-slate-400 mt-1">${score>=20?'Luar biasa!':score>=15?'Bagus!':'Terus belajar!'}</p><button onclick="resetQuiz()" class="mt-4 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-500">Ulangi</button></div>`;
+    return;
+  }
+  const q = quizData[quizIndex];
+  area.innerHTML = `
+    <div class="glass rounded-xl p-4 animate-fade">
+      <div class="flex justify-between items-center mb-3">
+        <span class="text-[10px] text-slate-500">Soal ${quizIndex+1} / ${quizData.length}</span>
+        <span class="text-[10px] text-indigo-400 font-mono">Skor: ${score}</span>
+      </div>
+      <div class="w-full h-1 rounded bg-slate-700 mb-3"><div class="h-full rounded bg-indigo-500 transition-all" style="width:${((quizIndex)/quizData.length)*100}%"></div></div>
+      <p class="text-xs text-white font-medium mb-3">${q.q}</p>
+      <div class="space-y-2" id="optionsArea">
+        ${q.o.map((opt,i) => `<button class="option-btn w-full text-left px-3 py-2 rounded-lg border border-slate-600 text-xs text-slate-300 transition-all" onclick="selectAnswer(${i})" id="opt-${i}">${String.fromCharCode(65+i)}. ${opt}</button>`).join('')}
+      </div>
+      <div id="feedback" class="mt-3 hidden"></div>
+    </div>`;
+}
+
+function selectAnswer(idx) {
+  if (answered.includes(quizIndex)) return;
+  answered.push(quizIndex);
+  const correct = quizData[quizIndex].a;
+  document.getElementById('opt-'+correct).classList.add('option-correct');
+  if (idx === correct) { score++; }
+  else { document.getElementById('opt-'+idx).classList.add('option-wrong'); }
+  const fb = document.getElementById('feedback');
+  fb.classList.remove('hidden');
+  fb.innerHTML = idx===correct 
+    ? `<p class="text-xs text-green-400">✓ Benar!</p>`
+    : `<p class="text-xs text-red-400">✗ Salah. Jawaban: ${String.fromCharCode(65+correct)}</p>`;
+  setTimeout(() => { quizIndex++; renderQuiz(); }, 1500);
+}
+
+function resetQuiz() { quizIndex=0; score=0; answered=[]; renderQuiz(); }
+
+// Simulation
+function updateSim() {
+  const m = document.getElementById('massRange').value;
+  const c = (document.getElementById('cRange').value/100).toFixed(2);
+  const t1 = (document.getElementById('t1Range').value/10).toFixed(1);
+  const t2 = (document.getElementById('t2Range').value/10).toFixed(1);
+  const mol = (document.getElementById('molRange').value/100).toFixed(2);
+  document.getElementById('massVal').textContent = m;
+  document.getElementById('cVal').textContent = c;
+  document.getElementById('t1Val').textContent = t1;
+  document.getElementById('t2Val').textContent = t2;
+  document.getElementById('molVal').textContent = mol;
+  // Visual
+  const tPct = Math.min(90, Math.max(10, ((t2-15)/70)*100));
+  document.getElementById('thermoFill').style.height = tPct+'%';
+  document.getElementById('tempDisplay').textContent = t2+'°C';
+}
+
+function runCalorimetry() {
+  const m = parseFloat(document.getElementById('massRange').value);
+  const c = parseFloat(document.getElementById('cRange').value)/100;
+  const t1 = parseFloat(document.getElementById('t1Range').value)/10;
+  const t2 = parseFloat(document.getElementById('t2Range').value)/10;
+  const mol = parseFloat(document.getElementById('molRange').value)/100;
+  const dT = t2 - t1;
+  const q = m * c * dT;
+  const dH = -(q / (mol * 1000));
+  const type = dT > 0 ? 'Eksoterm (ΔH < 0)' : dT < 0 ? 'Endoterm (ΔH > 0)' : 'Tidak ada perubahan';
+  const res = document.getElementById('kalorResult');
+  res.classList.remove('hidden');
+  document.getElementById('kalorResultContent').innerHTML = `
+    <div class="grid grid-cols-2 gap-3 text-xs">
+      <div class="glass-dark rounded-lg p-3"><span class="text-slate-500">ΔT</span><p class="text-white font-mono font-bold">${dT.toFixed(1)} °C</p></div>
+      <div class="glass-dark rounded-lg p-3"><span class="text-slate-500">q larutan</span><p class="text-indigo-300 font-mono font-bold">${q.toFixed(2)} J</p></div>
+      <div class="glass-dark rounded-lg p-3"><span class="text-slate-500">q reaksi</span><p class="text-pink-300 font-mono font-bold">${(-q).toFixed(2)} J</p></div>
+      <div class="glass-dark rounded-lg p-3"><span class="text-slate-500">ΔH reaksi</span><p class="text-amber-300 font-mono font-bold">${dH.toFixed(4)} kJ/mol</p></div>
+    </div>
+    <p class="text-xs text-slate-400 mt-3">Jenis: <span class="font-semibold text-white">${type}</span></p>
+    <div class="mt-2 glass-dark rounded-lg p-2 font-mono text-[10px] text-slate-400">q = ${m} × ${c} × ${dT.toFixed(1)} = ${q.toFixed(2)} J<br>ΔH = -(${q.toFixed(2)}) / (${mol} × 1000) = ${dH.toFixed(4)} kJ/mol</div>
+  `;
+}
+
+function calcHess() {
+  const h1 = parseFloat(document.getElementById('hess1').value)||0;
+  const h2 = parseFloat(document.getElementById('hess2').value)||0;
+  const total = h1 + h2;
+  const res = document.getElementById('hessResult');
+  res.classList.remove('hidden');
+  res.innerHTML = `<p class="text-xs text-slate-300">ΔH total = ΔH₁ + ΔH₂</p><p class="text-xs font-mono text-slate-400 mt-1">= (${h1}) + (${h2})</p><p class="text-sm font-bold text-green-400 mt-2 font-mono">ΔH = ${total.toFixed(1)} kJ</p><p class="text-[10px] text-slate-500 mt-1">${total<0?'Reaksi eksoterm':'Reaksi endoterm'}</p>`;
+}
+
+function calcIkatan() {
+  const eHH = parseFloat(document.getElementById('eHH').value)||0;
+  const eClCl = parseFloat(document.getElementById('eClCl').value)||0;
+  const eHCl = parseFloat(document.getElementById('eHCl').value)||0;
+  const putus = eHH + eClCl;
+  const terbentuk = 2 * eHCl;
+  const dH = putus - terbentuk;
+  const res = document.getElementById('ikatanResult');
+  res.classList.remove('hidden');
+  res.innerHTML = `<p class="text-xs text-slate-300">Σ E putus = E(H-H) + E(Cl-Cl) = ${eHH} + ${eClCl} = <span class="text-white font-bold">${putus} kJ</span></p><p class="text-xs text-slate-300 mt-1">Σ E terbentuk = 2 × E(H-Cl) = 2 × ${eHCl} = <span class="text-white font-bold">${terbentuk} kJ</span></p><p class="text-sm font-bold text-orange-400 mt-2 font-mono">ΔH = ${putus} − ${terbentuk} = ${dH} kJ</p>`;
+}
+
+function calcDhf() {
+  const prod = parseFloat(document.getElementById('dhfProd').value)||0;
+  const reak = parseFloat(document.getElementById('dhfReak').value)||0;
+  const dH = prod - reak;
+  const res = document.getElementById('dhfResult');
+  res.classList.remove('hidden');
+  res.innerHTML = `<p class="text-xs text-slate-300">ΔH° = Σ ΔH°f produk − Σ ΔH°f reaktan</p><p class="text-xs font-mono text-slate-400 mt-1">= (${prod}) − (${reak})</p><p class="text-sm font-bold text-pink-400 mt-2 font-mono">ΔH° = ${dH.toFixed(1)} kJ</p>`;
+}
+
+// Init
+updateSim();
+
+// Element SDK
+const defaultConfig = {
+  app_title: 'Media Pembelajaran Termokimia',
+  background_color: '#0f0c29',
+  surface_color: '#1e1b4b',
+  text_color: '#e2e8f0',
+  primary_action: '#6366f1',
+  secondary_action: '#8b5cf6',
+  font_family: 'Poppins',
+  font_size: 14
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+    document.body.style.fontFamily = `${font}, sans-serif`;
+    document.body.style.fontSize = size + 'px';
+    const title = config.app_title || defaultConfig.app_title;
+    document.getElementById('mainTitle').innerHTML = title + '<br><span class="text-indigo-300">TERMOKIMIA</span>';
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({background_color:v}); }},
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({surface_color:v}); }},
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({text_color:v}); }},
+      { get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({primary_action:v}); }},
+      { get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({secondary_action:v}); }}
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({font_family:v}); }},
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({font_size:v}); }}
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ["app_title", config.app_title || defaultConfig.app_title]
+  ])
+});
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a078438f99f34091',t:'MTc4MDc1Nzc4OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
